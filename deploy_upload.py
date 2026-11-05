@@ -3,7 +3,7 @@ import paramiko
 
 SERVER_IP = "77.104.95.230"
 USERNAME = "root"
-PASSWORD = "I4Ql50K7KKIkZnhG"
+PASSWORD = "fEaNep7_@!TE$L2"
 REMOTE_PATH = "/var/www/scada"
 LOCAL_PATH = os.path.dirname(os.path.abspath(__file__))
 
