@@ -1,7 +1,12 @@
 """Regression test for the shared, durable LIVE latest-value snapshot."""
 
 import os
+import sys
 import tempfile
+from pathlib import Path
+
+# Running this file directly sets sys.path[0] to tests/, not the repository root.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import database
 from services import live_data
@@ -53,8 +58,8 @@ def main():
         )
         assert accepted == 1, accepted
 
-        # Simulate another worker (or a worker restart): its process-local cache
-        # is empty, but the latest snapshot must still be readable from SQLite.
+        # A second worker (or restarted worker) has no local cache but must
+        # still read the latest value from the shared SQLite snapshot.
         live_data.clear()
 
         latest_live = live_data.get_live_value(
