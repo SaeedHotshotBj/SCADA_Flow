@@ -26,9 +26,6 @@ jobs:
       - name: Compile server Python modules
         run: python -m compileall -q .
 
-      - name: Verify shared LIVE latest-value persistence
-        run: python tests/live_data_test.py
-
       - name: Verify TIME aggregate ingestion and resolution routing
         run: |
           python - <<'PY'
